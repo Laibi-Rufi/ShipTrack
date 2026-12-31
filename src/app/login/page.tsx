@@ -33,7 +33,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch {
       setMessage("Unable to connect. Please try again.");
