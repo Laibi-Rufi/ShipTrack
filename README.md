@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShipTrack – Software Release & Incident Management Platform
 
-## Getting Started
+ShipTrack is a web-based platform designed to manage software projects, releases, and incidents in one place.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- User Signup and Login
+- Secure Password Hashing
+- Session-based Authentication
+- Project Management (Create, Read, Update, Delete)
+- Release Management (Create, Read, Update, Delete)
+- Incident Management (Create, Read, Update, Delete)
+- User-specific Data Access
+- Protected Dashboard
+- PostgreSQL Database Integration
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technologies Used
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js
+- TypeScript
+- React
+- Neon PostgreSQL
+- Drizzle ORM
+- bcryptjs
+- jose
+- Zod
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Installation
 
-## Learn More
+1. Clone the repository:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   git clone [GitHub Repository URL]
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Open the project folder:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   cd shiptrack
+   ```
 
-## Deploy on Vercel
+3. Install dependencies:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Create a `.env.local` file in the project root.
+
+5. Add the following environment variables:
+
+   ```env
+   DATABASE_URL=your_neon_database_url
+   SESSION_SECRET=your_session_secret
+   ```
+
+6. Run the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Open http://localhost:3000 in your browser.
+
+## Database
+
+ShipTrack uses Neon PostgreSQL for storing user accounts, projects, releases, and incidents.
+
+Drizzle ORM is used for database queries and migrations.
+
+## Security
+
+- Passwords are hashed using bcryptjs.
+- Sessions use signed JWT tokens.
+- Authentication is required for protected pages and APIs.
+- Users can access only their own project-related records.
+- Server-side validation is used for incoming data.
+- Environment variables are excluded from Git.
+
+## Environment Variables
+
+See `.env.example` for the required environment variable names.
+
+## Project Status
+
+Academic semester project – under development.
